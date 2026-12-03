@@ -8,7 +8,7 @@ React/Vite frontend for the Semester 4 Final Sprint. Feras owns frontend/UI; Dar
 - `/management/airports`, `/management/airlines`, `/management/aircraft`, `/management/gates`, `/management/flights`: connected CRUD, relationship selection, validation, error recovery and confirmed deletion.
 - `/admin`: labelled historical design preview with links to connected pages. Sample changes there are temporary and do not call the API.
 
-Feras confirmed successful local manual CRUD/reload/cancel-delete tests for all five entities, retention of the demonstration records, and the public boards' six airport/direction counts. These are user-executed tests, distinct from automated HTTP fixtures. Remaining real refresh/reference/conflict/restart tests, teammate reviews and AWS verification are pending. See [board migration and evidence](docs/final-flight-board.md).
+Feras confirmed successful local manual CRUD/reload/cancel-delete tests for all five entities, retention of the demonstration records, and the public boards' six airport/direction counts. These are user-executed tests, distinct from automated HTTP fixtures. A subsequent backend/MySQL container restart retained the data, confirmed by Feras. Remaining real refresh/reference/conflict tests, teammate reviews and AWS verification are pending. See [board migration and evidence](docs/final-flight-board.md).
 
 ## Run locally (Node 24)
 
