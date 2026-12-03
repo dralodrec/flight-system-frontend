@@ -40,4 +40,22 @@ Next: dependency-ordered PR review/merge, remaining real refresh/reference/confl
 
 Feras ran `docker compose --env-file .env -p skylink-final restart` against the existing backend/MySQL containers. The supplied log shows MySQL ready for connections, HikariPool connection established, and the backend Started message after restart. After being asked to check health and retained records, Feras explicitly confirmed success. Record local data retention across this container restart as passed, based on supplied logs plus user confirmation. This is distinct from the earlier browser-reload tests.
 
-This does not establish persistence after volume removal, a clean-machine restore, backup recovery or AWS deployment. No destructive volume operation was requested or performed. Remaining work: teammate PR review/merge, actual status-edit/board-refresh and real reference/conflict scenarios, AWS integration and delivery evidence.
+This does not establish persistence after volume removal, a clean-machine restore, backup recovery or AWS deployment. No destructive volume operation was requested or performed. Remaining work: teammate PR review/merge, additional real reassignment/duplicate/error scenarios, AWS integration and delivery evidence.
+
+
+## Subsequent status-refresh and referenced-delete checks — passed (user-confirmed)
+
+Feras confirmed the requested real-service test: set DEMO103 from SCHEDULED to DELAYED, save, refresh YYZ departures and DXB arrivals, then restore SCHEDULED and refresh again. Record status propagation from connected administration to both public boards as passed based on the user's confirmation.
+
+Feras also confirmed each requested referenced-delete check, followed by cancel/reload and verification that the record remained:
+
+| Attempted deletion | Existing dependency | Outcome reported |
+|---|---|---|
+| Air Canada (AC) | Aircraft | Rejected; company and aircraft retained |
+| Toronto Pearson (YYZ) | Gates/flights | Rejected; airport retained |
+| DEMO-AC1 | Flights | Rejected; aircraft retained |
+| YYZ terminal 1 gate A1 | Flights | Rejected; gate retained |
+
+The user supplied the general message “Duplicate value or record referenced by another resource.” for the company deletion attempt. The association with reference protection follows the attempted delete and known dependencies; the message alone does not distinguish duplicates from references. HTTP status codes and SQL were not independently captured, so no measured 409 assertion is claimed here. These are user-executed manual checks, separate from intercepted automated tests. No dependent records were intentionally removed to bypass the rejection.
+
+Additional live reassignment restrictions, duplicate-create handling, outage recovery, deployment access control, AWS validation, reviews and final delivery remain separate work.
