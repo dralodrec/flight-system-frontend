@@ -12,7 +12,7 @@ Branch: feature/frontend-foundation. Environment: Windows; Node 24.22.3; Chrome 
 - Mobile screenshot: mobile-foundation-fixture.png. These airport records are test fixtures.
 - Local API at localhost:8080 was unavailable. Full-stack/MySQL integration remains unverified.
 - Docker CLI was found; Docker engine pipe was unavailable. No Docker execution claimed.
-- GitHub Actions workflow is configured locally. Remote run and PR remain pending creation of the separate frontend repository.
+- Published repository: https://github.com/feraszen/flight-system-frontend. PR #1: https://github.com/feraszen/flight-system-frontend/pull/1. Initial PR CI passed: https://github.com/feraszen/flight-system-frontend/actions/runs/47009197792. Teammate review remains pending.
 - No AWS deployment was performed.
 
 Source baseline: user-provided Flight-Airport-Passenger-Management-System, commit 15755b282d01234785746e8858f28c778b4170d7.

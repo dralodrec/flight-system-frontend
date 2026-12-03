@@ -76,3 +76,11 @@ Darrell publishes the final five-entity API and contract; both developers review
 - [Vitest features](https://vitest.dev/guide/features.html)
 - [GitHub Actions Node.js builds](https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs)
 - [Playwright web server configuration](https://playwright.dev/docs/test-webserver)
+
+## Published review status
+
+- [Foundation PR #1](https://github.com/feraszen/flight-system-frontend/pull/1)
+- [Separate Docker PR #2](https://github.com/feraszen/flight-system-frontend/pull/2), stacked on foundation
+- [Initial successful PR CI](https://github.com/feraszen/flight-system-frontend/actions/runs/47009197792)
+
+Check the latest PR status after subsequent commits; initial success does not replace checks on the current head. Both PRs await teammate review. Docker local engine permissions remain separate from GitHub or registry login.
