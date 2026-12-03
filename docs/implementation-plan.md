@@ -32,7 +32,7 @@ The [Trello board](https://trello.com/b/WACY6XOu) is the source of task state. S
 |---|---|---|---|
 | Baseline and scope | Both | 01, 03, 04, 06 | Confirm backend repository/commit and deadline; review ERD against five entities. Existing Completed labels require evidence. |
 | API contract | Darrell writes; Feras reviews | [05](https://trello.com/c/2B79rojN) | Push contract, agree examples and filters, review/merge PR. Blocked on final contract publication. |
-| Frontend foundation | Feras; Darrell reviews | 02, 07, 08, 10 | This branch: runnable routes, responsive starter layout, airport API client, tests and CI configuration. Repository creation and PR/remote CI still pending. |
+| Frontend foundation | Feras; Darrell reviews | 02, 07, 08, 10 | This branch: runnable routes, responsive starter layout, airport API client, tests and CI configuration. Repository and PR #1 now exist; initial CI passed. Teammate review remains pending. |
 | Backend verification | Darrell; Feras reviews | [12](https://trello.com/c/lWsI1xyw), [13](https://trello.com/c/1g7DpYti), [14](https://trello.com/c/hpOio1Jr), 09 | Preserve Maven/Postman reports; confirm actual assertions; pass PR CI. Trello reports 41 Maven tests and a separate 41-request Postman run. Not reverified here. |
 | Version 0 | Both | Proposed new integration card | Browser selects a real MySQL airport and shows its real arrivals/departures. Save network/DB evidence. Not complete with mocked browser tests. |
 | Docker | Darrell API/DB; Feras frontend | Proposed Docker/Compose card | Frontend image/Compose/NGINX configuration prepared on feature/frontend-docker; Compose validates. Local engine access denied to assistant; image/run verification pending. API/DB Compose remains Darrell's responsibility. |
