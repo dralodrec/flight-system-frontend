@@ -33,4 +33,11 @@ Counts apply to the agreed four demo flights only; additional records can change
 
 The opt-in actual API browser test now targets 8081 and final DTOs, performs GET only and compares visible counts/flight numbers against responses. Run with `SKYLINK_LIVE_API=1` when actual API and Vite are reachable. CI deliberately uses isolated fixtures.
 
-Next: dependency-ordered PR review/merge, remaining real refresh/reference/conflict/restart checks, AWS HTTPS/CORS/admin protection and final demo evidence.
+Next: dependency-ordered PR review/merge, remaining real refresh/reference/conflict checks, AWS HTTPS/CORS/admin protection and final demo evidence.
+
+
+## Subsequent container-restart persistence check — passed (user-confirmed)
+
+Feras ran `docker compose --env-file .env -p skylink-final restart` against the existing backend/MySQL containers. The supplied log shows MySQL ready for connections, HikariPool connection established, and the backend Started message after restart. After being asked to check health and retained records, Feras explicitly confirmed success. Record local data retention across this container restart as passed, based on supplied logs plus user confirmation. This is distinct from the earlier browser-reload tests.
+
+This does not establish persistence after volume removal, a clean-machine restore, backup recovery or AWS deployment. No destructive volume operation was requested or performed. Remaining work: teammate PR review/merge, actual status-edit/board-refresh and real reference/conflict scenarios, AWS integration and delivery evidence.
