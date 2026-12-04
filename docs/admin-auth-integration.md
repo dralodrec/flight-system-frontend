@@ -28,3 +28,9 @@ Security regression experiment: temporarily inverted the API-target guard; the c
 5. Repeat the five CRUD acceptance flows with authentication. Prior December 3 manual CRUD passes were before JWT protection and are not new authenticated acceptance evidence.
 
 Never export tokens in Postman collections, screenshots or recordings. Add the actual tester/date/commits/result to the acceptance register after real-service checks.
+
+## Subsequent actual-service acceptance — December 4
+
+After the earlier 401 probe, Feras explicitly confirmed successful sign-in at `http://127.0.0.1:5173/management/airports` and visibility of the saved airports. Record real administrator login and authenticated management-page access as user-confirmed passes on frontend bf6c2bb / local backend main. The earlier assistant probe remains historical, not evidence that the user's later login failed. No password/token was supplied in chat. Public airport IDs previously returned were YYZ 2, DXB 3 and FRA 4.
+
+Post-JWT create/update/delete, sign-out/reload and expiry against the actual backend remain pending separate manual confirmation. They are not established by the successful login or previous pre-JWT CRUD checks.

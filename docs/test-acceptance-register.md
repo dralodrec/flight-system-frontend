@@ -1,6 +1,6 @@
 # Final Sprint test acceptance register — December 3, 2026
 
-December 4 update: Darrell added JWT protection. Earlier local CRUD passes below predate authentication. [Administrator integration](admin-auth-integration.md) records new automated coverage; real signed-in CRUD must be repeated. Current live login probe returned 401, so authenticated acceptance is pending.
+December 4 update: Darrell added JWT protection. Earlier local CRUD passes below predate authentication. [Administrator integration](admin-auth-integration.md) records new automated coverage. Feras subsequently confirmed real administrator sign-in and saved-airport visibility; authenticated writes, logout/reload and expiry still need separate live confirmation. The earlier assistant login probe returned 401 and is retained as historical evidence.
 
 This register supersedes historical pending labels in manual-tests.md. Environment: final API localhost:8081, Docker MySQL host 3308, React/Vite. The midterm API on 8080 is separate. Passes below are Feras's manual confirmations and supplied screenshots/logs in the project conversation, not independent assistant HTTP captures. Exact commit pairs were not recorded during those manual executions.
 
