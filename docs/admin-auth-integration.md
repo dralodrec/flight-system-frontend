@@ -1,0 +1,30 @@
+# Administrator JWT integration — December 4, 2026
+
+Contract: Darrell's backend `docs/admin-authentication.md` on main (224ab90). The frontend uses POST `<VITE_ADMIN_API_BASE_URL>/auth/login` with username/password and accepts `{accessToken, tokenType: "Bearer", expiresIn: 900}`. Do not put passwords or JWT secrets in frontend environment variables.
+
+## Behavior and trust boundaries
+
+- The main Administration navigation opens `/management/airports`. All five connected management routes require sign-in and share navigation plus Sign out. Historical `/admin/*` sample design previews remain separate.
+- The token exists only in module memory. No localStorage, sessionStorage, cookie, URL or log persistence. Reload, expiry or sign-out requires another login and discards unsaved forms. Navigation between management pages retains the in-memory session.
+- The five default administration clients send Bearer authorization only for writes under the authenticated API root. Unauthenticated writes and writes to another host/API path are refused before fetch. Public reads carry no token. Requests omit cookies and reject redirects so credentials cannot follow an API redirect.
+- Remote login requires HTTPS; HTTP is permitted only for localhost/loopback development. The API still enforces authorization; the frontend gate is not a security boundary.
+- An empty/non-JSON 401 clears the session; 403 stays a permission error. Login 401/403/503 have controlled messages. Password fields clear after each attempt. Tokens expire after the server's returned lifetime (maximum 900 seconds); there is no refresh token.
+- The server validates JWT signatures/claims/scope. The browser does not substitute client decoding for server validation. Backend rate limiting, cloud HTTPS and secret management remain Darrell deployment work.
+
+## Verification and limits
+
+Local `npm test`: 138 tests passed, including ten session cases covering token routing, anonymous refusal, another host/path, expiry, logout, 401/403/503, malformed response and pending-login cancellation, plus two sign-in component cases. Lint, build and dependency audit passed (zero vulnerabilities). Browser fixtures reported 20 passing isolated cases and one skipped optional live-read test; local runner cleanup required interruption after case reporting. The updated login screenshot test also passed separately. Fixtures cover login gate, password failure/retry, logout/reload and all five existing CRUD suites with Bearer assertions. These isolated fixtures do not prove successful real administrator authentication; use exact-head CI evidence for a completed remote run.
+
+Actual backend health returned UP from the assistant's local HTTP probe. An unauthenticated POST with an empty invalid airport body returned 401 and created no record. A login using values resolved from the local Compose configuration returned HTTP 401; credentials and response contents were withheld. No authenticated real CRUD success is claimed. The running container may differ from the current shell/configuration; verify credentials in the browser and recreate the backend if configuration changed. Do not weaken backend checks or share secrets to bypass this.
+
+Security regression experiment: temporarily inverted the API-target guard; the cross-host test failed as expected. Restored the original source before final verification. No guard or test assertion was removed to obtain passing results.
+
+## Run and accept locally
+
+1. Keep the final backend healthy on 8081. Both `VITE_API_BASE_URL` and `VITE_ADMIN_API_BASE_URL` must identify that final API (development `/api` through the proxy, or `http://localhost:8081/api`). Restart Vite after environment changes.
+2. Open `/management/airports`; use the administrator username/password configured in the backend `.env`. The frontend never needs `APP_JWT_SECRET`.
+3. Confirm sign-in and entity navigation, then repeat disposable Airport CRUD using actual returned IDs. Check Network for Authorization presence without publishing the token.
+4. Sign out: management must show login. Reload: login is required again. Public arrivals/departures should continue to work signed out.
+5. Repeat the five CRUD acceptance flows with authentication. Prior December 3 manual CRUD passes were before JWT protection and are not new authenticated acceptance evidence.
+
+Never export tokens in Postman collections, screenshots or recordings. Add the actual tester/date/commits/result to the acceptance register after real-service checks.
