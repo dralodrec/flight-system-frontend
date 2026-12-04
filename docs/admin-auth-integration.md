@@ -33,4 +33,16 @@ Never export tokens in Postman collections, screenshots or recordings. Add the a
 
 After the earlier 401 probe, Feras explicitly confirmed successful sign-in at `http://127.0.0.1:5173/management/airports` and visibility of the saved airports. Record real administrator login and authenticated management-page access as user-confirmed passes on frontend bf6c2bb / local backend main. The earlier assistant probe remains historical, not evidence that the user's later login failed. No password/token was supplied in chat. Public airport IDs previously returned were YYZ 2, DXB 3 and FRA 4.
 
-Post-JWT create/update/delete, sign-out/reload and expiry against the actual backend remain pending separate manual confirmation. They are not established by the successful login or previous pre-JWT CRUD checks.
+Subsequent user-executed acceptance passed on December 4 (frontend d903447; local backend main):
+
+| Check | Reported result |
+|---|---|
+| Airport disposable CRUD | Deletion success screenshot while signed in; subsequent user confirmation of the requested sequence. Creation/edit are user-reported, not independently captured HTTP evidence. |
+| Sign out, sign in again, reload | Passed; reload requires a fresh login. |
+| Airline CRUD | User confirmed create, refresh, edit and delete of a disposable company. |
+| Aircraft CRUD | User confirmed disposable Air Canada aircraft creation, capacity edit and deletion. |
+| Gate CRUD | User confirmed disposable YYZ gate creation, terminal edit and deletion. |
+| Flight CRUD and public propagation | User confirmed disposable JWT901 creation, DELAYED update, YYZ departure/DXB arrival refresh, deletion and removal from lists/boards. |
+| Referenced Air Canada deletion | Rejected with error; user separately confirmed the company remained after cancellation/refresh. No measured HTTP status or independent database query is claimed for this manual rejection. |
+
+These are manual confirmations from the project conversation against the local Docker API, separate from intercepted automated tests. Browser snapshots and chat confirmations do not prove AWS deployment. The exact running backend commit was not captured during these individual steps. Actual timed token expiry, all other post-JWT reference/reassignment cases, cloud validation and teammate reviews remain pending. No production records or dependent demo records were intentionally deleted.
