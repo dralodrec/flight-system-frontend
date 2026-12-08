@@ -15,7 +15,7 @@ test('flight boards show readable colored badges and local logos beside airline 
   const company = table.getByRole('row').filter({ has: page.getByRole('rowheader', { name: 'BRAND3' }) }).locator('.airline-identity')
   await expect(company).toContainText('Air Canada')
   await expect(company.locator('img')).toHaveAttribute('src', '/airlines/AC.png')
-  for (const width of [1440, 320]) {
+  for (const width of [1440, 1073, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 1000 })
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     expect(await company.evaluate(node => {
@@ -23,6 +23,18 @@ test('flight boards show readable colored badges and local logos beside airline 
       const name = node.querySelector('span').getBoundingClientRect()
       return logo.right <= name.left && Math.abs((logo.top + logo.bottom) / 2 - (name.top + name.bottom) / 2) < 2
     })).toBe(true)
+    expect(await company.locator('span').evaluate(node => {
+      const text = node.firstChild
+      return [...text.textContent.matchAll(/\S+/g)].every(word => {
+        const range = document.createRange()
+        range.setStart(text, word.index); range.setEnd(text, word.index + word[0].length)
+        return range.getClientRects().length === 1
+      })
+    })).toBe(true)
+    for (const badge of await table.locator('.flight-status').all()) expect(await badge.evaluate(node => {
+      const text = document.createRange(); text.selectNodeContents(node)
+      return node.getBoundingClientRect().width - text.getBoundingClientRect().width
+    })).toBeLessThanOrEqual(30)
     const path = testInfo.outputPath(`airline-status-board-${width}.png`)
     await page.screenshot({ path, fullPage: true })
     await testInfo.attach(`airline-status-board-${width}`, { path, contentType: 'image/png' })
