@@ -2,7 +2,7 @@
 
 Branch: `feature/flight-board-branding`, based on the live ticker preview. Feras requested status labels styled like the supplied board reference and airline logos next to names.
 
-Public arrivals and departures reuse the same components: scheduled/arrived are pale green, delayed amber, cancelled red, boarding blue and departed light blue. The exact status text remains visible, so meaning does not depend on color. Unknown statuses use a neutral badge; forced-color mode adds an outline.
+Public arrivals and departures reuse the same components: scheduled/arrived are pale green, delayed amber, cancelled red, boarding blue and departed light blue. The exact status text remains visible, so meaning does not depend on color. Unknown statuses use a neutral badge; forced-color mode adds an outline. The Flight updates ticker reuses the same badge component and exact color rules for all six statuses, with compact inline padding. Its motion, source, polling and UTC schedule text remain unchanged.
 
 Badges size to their text with small padding; they have no fixed minimum width and do not stretch across a grid cell. Wide boards use automatic table columns. When the flight panel is at most 1050px wide, a CSS container query switches the records to labelled cards, using two columns where space allows and a single column on narrow screens. This avoids squeezing seven columns and breaking company names into letters. Logo and name remain horizontally adjacent in both layouts. Header/background color is unchanged at `#F5F7F6` in the preview.
 

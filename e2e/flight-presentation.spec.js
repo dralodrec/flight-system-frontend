@@ -10,7 +10,13 @@ test('flight boards show readable colored badges and local logos beside airline 
   await page.route('https://api.open-meteo.com/**', route => route.fulfill({ json: weatherFixtures }))
   await page.goto('/preview/arrivals')
   const table = page.getByRole('table', { name: 'Arrivals at YYZ' })
-  for (const status of statuses) await expect(table.locator(`[data-flight-status="${status}"]`)).toBeVisible()
+  for (const status of statuses) {
+    const badge = table.locator(`[data-flight-status="${status}"]`)
+    await expect(badge).toBeVisible()
+    const tickerBadge = page.getByRole('region', { name: 'Flight updates' }).locator(`[data-flight-status="${status}"]`)
+    await expect(tickerBadge).toHaveCSS('background-color', await badge.evaluate(node => getComputedStyle(node).backgroundColor))
+    await expect(tickerBadge).toHaveCSS('color', await badge.evaluate(node => getComputedStyle(node).color))
+  }
   for (const logo of await table.locator('.airline-identity img').all()) await expect(logo).toHaveJSProperty('naturalWidth', 64)
   const company = table.getByRole('row').filter({ has: page.getByRole('rowheader', { name: 'BRAND3' }) }).locator('.airline-identity')
   await expect(company).toContainText('Air Canada')
