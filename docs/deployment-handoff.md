@@ -2,6 +2,8 @@
 
 ## Current cloud handoff — December 6, 2026
 
+December 7 status: Amplify frontend is deployed; route rewrite checks now return 200. Feras confirmed cloud administrator login, five authenticated CRUD flows, public status propagation and referenced-delete protection. [Cloud acceptance record](cloud-acceptance-2026-12-07.md) supersedes the earlier pending checks below within its stated scope. Final deployed SHAs, reviews/merges, recovery evidence and final submission remain pending.
+
 Darrell supplied `https://d1xef1cm8smnyi.cloudfront.net`. The browser API root is **https://d1xef1cm8smnyi.cloudfront.net/api**, including `/api` for both public and administration clients. Backend deployment is separate from frontend deployment; Amplify has not been independently verified yet. No AWS resources were created by the assistant.
 
 Read-only cloud probes succeeded: health UP; GET airports/airlines/aircraft/gates/flights all HTTP 200, with counts 5/5/10/20/30. Airport codes were YYT, YYZ, YHZ, YUL and YOW, so DXB/FRA are absent in this cloud snapshot. Existing local YYZ/DXB/FRA IDs and expected demo counts must not be applied to RDS. There is also a placeholder airline named `string`; agree demo cleanup/data selection with Darrell rather than silently modifying cloud records.
