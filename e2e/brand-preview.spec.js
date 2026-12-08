@@ -42,6 +42,9 @@ test('preview administration keeps all five pages inside the new shell', async (
     await page.getByRole('navigation', { name: 'Management navigation' }).getByRole('link', { name: resource, exact: true }).click()
     await expect(page).toHaveURL(new RegExp(`/preview/management/${resource.toLowerCase()}$`))
     await expect(page.getByRole('heading', { name: `Manage ${resource.toLowerCase()}`, exact: true })).toBeVisible()
+    if (resource === 'Aircraft') await expect(page.getByRole('link', { name: 'Manage airlines', exact: true })).toHaveAttribute('href', '/preview/management/airlines')
+    if (resource === 'Gates') await expect(page.getByRole('link', { name: 'Manage airports', exact: true })).toHaveAttribute('href', '/preview/management/airports')
+    if (resource === 'Flights') await expect(page.getByRole('link', { name: 'Manage prerequisite records' })).toHaveAttribute('href', '/preview/management/airports')
   }
   for (const width of [1440, 320]) {
     await page.setViewportSize({ width, height: 900 })
