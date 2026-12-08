@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { finalAirports, finalFlights } from '../src/test/final-flight-fixtures'
 import { weatherFixtures } from '../src/test/weather-fixtures'
 
-for (const [zone, expected] of [['America/St_Johns', '2026-12-07 22:36:46'], ['Asia/Dubai', '2026-12-08 06:06:46']]) {
+for (const [zone, expected] of [['America/St_Johns', '2026-12-07 22:36:46 NST'], ['Asia/Dubai', '2026-12-08 06:06:46 GMT+4']]) {
   test.describe(zone, () => {
     test.use({ timezoneId: zone })
     test('uses visitor local time for last update', async ({ page }) => {
@@ -11,7 +11,12 @@ for (const [zone, expected] of [['America/St_Johns', '2026-12-07 22:36:46'], ['A
       await page.route('**/api/flights', route => route.fulfill({ json: finalFlights }))
       await page.route('https://api.open-meteo.com/**', route => route.fulfill({ json: weatherFixtures }))
       await page.goto('/preview/home')
-      for (const name of ['Flight updates', '24h weather']) await expect(page.getByRole('region', { name })).toContainText(`Updated ${expected} (${zone})`)
+      for (const name of ['Flight updates', '24h weather']) await expect(page.getByRole('region', { name })).toContainText(`Updated ${expected}`)
+      await page.setViewportSize({ width: 320, height: 900 })
+      for (const span of await page.locator('.ticker-local-time').all()) {
+        expect(await span.evaluate(node => getComputedStyle(node).whiteSpace)).toBe('nowrap')
+        expect(await span.evaluate(node => node.getClientRects().length)).toBe(1)
+      }
     })
   })
 }

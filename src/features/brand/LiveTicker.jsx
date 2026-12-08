@@ -34,7 +34,7 @@ export default function LiveTicker({ weather = false, load, interval }) {
   const updated = feed.updatedAt ? formatLocalFetchTime(feed.updatedAt) : ''
   const text = feed.items.length ? feed.items.join('   •   ') : feed.status === 'error' ? `${weather ? 'Weather' : 'Flight updates'} unavailable. Retrying automatically.` : `Loading ${weather ? '24-hour forecasts' : 'project flight updates'}…`
   return <section className={`brand-ticker ${weather ? 'weather' : 'aviation'}`} aria-label={label}>
-    <div className="ticker-source"><strong>{label}</strong><small>{feed.status === 'stale' ? 'STALE · ' : ''}{updated ? `Updated ${updated}` : feed.status === 'error' ? 'Unavailable' : 'Connecting…'}</small></div>
+    <div className="ticker-source"><strong>{label}</strong><small>{feed.status === 'stale' ? 'STALE · ' : ''}{updated ? <>Updated <time dateTime={feed.updatedAt}>{updated.slice(0, 10)}{' '}<span className="ticker-local-time">{updated.slice(11)}</span></time></> : feed.status === 'error' ? 'Unavailable' : 'Connecting…'}</small></div>
     <div className="ticker-window"><p className={paused ? 'paused' : ''} style={{ animationDuration: `${Math.max(45, text.length / 10)}s` }}>{text}</p></div>
     <button aria-label={`${paused ? 'Resume' : 'Pause'} ${label.toLowerCase()}`} aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? '▶' : 'Ⅱ'}</button>
   </section>

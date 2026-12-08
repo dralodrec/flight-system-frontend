@@ -14,6 +14,7 @@
 .ticker-source { flex: 0 0 210px; min-width: 0; }
 .ticker-source strong, .ticker-source small { display: block; }
 .ticker-source small { font-size: .6875rem; line-height: 1.5; overflow-wrap: anywhere; }
+.ticker-local-time { white-space: nowrap; overflow-wrap: normal; }
 .ticker-source a { color: inherit; }
 @supports (width: 1cqi) {
   .ticker-window { container-type: inline-size; }
