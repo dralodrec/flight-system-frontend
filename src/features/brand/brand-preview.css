@@ -2,7 +2,7 @@
 .brand-preview a, .brand-preview button, .brand-preview input, .brand-preview select { font: inherit; }
 .brand-preview p { color: var(--muted); }
 .brand-header { padding: .5rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: white; }
-.brand-logo { display: block; position: relative; overflow: hidden; flex: 0 0 160px; width: 160px; height: 132px; background: #f3f3ed; border-radius: .25rem; }
+.brand-logo { display: block; position: relative; overflow: hidden; flex: 0 0 160px; width: 160px; height: 132px; background: transparent; border-radius: .25rem; }
 .brand-logo img { position: absolute; width: 400px; max-width: none; height: auto; left: -120px; top: -40px; }
 .brand-header nav { justify-content: center; }
 .brand-header nav a { border: 0; border-radius: .35rem; }

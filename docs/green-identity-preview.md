@@ -15,7 +15,7 @@ Open `http://127.0.0.1:5173/preview/home`. These command-scoped public URLs do n
 ## Included
 
 - Forest green / white responsive Home, arrivals and departures, administrator shell, About us and documentation pages under `/preview`.
-- The supplied bird, globe and plane logo is retained as a source reference; a separate AI-edited PNG changes the Sky lettering to green. The original supplied file is untouched. Asset: `public/brand-preview/skylink-green.png`. Check the rendered result before final acceptance.
+- The supplied bird, globe and plane logo is retained as a source reference; a separate AI-edited PNG changes the Sky lettering to green. The original supplied file is untouched. The displayed `public/brand-preview/skylink-transparent.png` removes the background so the header shows through; the earlier green PNG is retained. Check the rendered result before final acceptance.
 - Airport choices and flight tables reuse the existing API client and board. Airport shortcuts select the actual returned ID. The YYZ/DXB/FRA network illustration is decorative and explicitly labelled; it does not invent API records.
 - Existing protected CRUD components and memory-only administrator authentication are reused, with navigation contained within `/preview/management/*`.
 - About us credits Feras Zen (Frontend & UI/UX) and Darrell Declaro (Backend & DevOps). Supplied email, website and phone are labelled academic demo details.
