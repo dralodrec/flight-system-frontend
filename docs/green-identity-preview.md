@@ -14,6 +14,8 @@ Open `http://127.0.0.1:5173/preview/home`. These command-scoped public URLs do n
 
 ## Included
 
+- Desktop mouse cursor uses a 32px green airplane (`#064E3B`) with a white outline and a tip hotspot at 16,2. A native CSS cursor is used throughout the site on this branch, without tracking scripts. Text fields, disabled/busy controls and forced-color mode preserve their standard cursor behavior. Touch interfaces are unaffected; unsupported custom cursors fall back to the browser default.
+
 - Browser favicon uses the green bird/globe/airplane emblem without lettering (`public/favicon-skylink.png`), extracted from the supplied logo with a transparent background and minimal margins for a larger tab appearance. The site-wide HTML icon reference replaces the old arrow icon on this branch.
 
 - Header and hero background share `#F5F7F6` (RGB 245, 247, 246); the transparent logo blends into this background.
