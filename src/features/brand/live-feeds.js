@@ -1,4 +1,12 @@
 // Approximate airport locations for model forecasts, not instrument observations.
+export function formatLocalFetchTime(value, timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
+    timeZone, year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+  }).formatToParts(new Date(value)).map(part => [part.type, part.value]))
+  return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}:${parts.second} (${timeZone})`
+}
+
 export const weatherAirports = [
   { code: 'YYZ', latitude: 43.6772, longitude: -79.6306 },
   { code: 'DXB', latitude: 25.2532, longitude: 55.3657 },

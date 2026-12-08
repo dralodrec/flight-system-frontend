@@ -1,7 +1,12 @@
 import { expect, it, vi } from 'vitest'
-import { loadAirportWeather, summarizeFlights } from './live-feeds'
+import { formatLocalFetchTime, loadAirportWeather, summarizeFlights } from './live-feeds'
 
 const forecast = () => ({ hourly_units: { temperature_2m: '°C', precipitation_probability: '%', wind_speed_10m: 'km/h' }, hourly: { time: Array.from({ length: 24 }, (_, i) => 1800000000 + i * 3600), temperature_2m: Array(24).fill(7), precipitation_probability: Array(24).fill(40), wind_speed_10m: Array(24).fill(12) } })
+it('shows fetch time in the visitor timezone including date rollover and daylight saving', () => {
+  expect(formatLocalFetchTime('2026-12-08T02:06:46Z', 'America/St_Johns')).toBe('2026-12-07 22:36:46 (America/St_Johns)')
+  expect(formatLocalFetchTime('2026-12-08T02:06:46Z', 'Asia/Dubai')).toBe('2026-12-08 06:06:46 (Asia/Dubai)')
+  expect(formatLocalFetchTime('2026-07-08T02:06:46Z', 'America/St_Johns')).toBe('2026-07-07 23:36:46 (America/St_Johns)')
+})
 it('requests 24 forecast hours for three fixed airports without sending credentials', async () => {
   const fetcher = vi.fn().mockResolvedValue({ ok: true, json: async () => [forecast(), forecast(), forecast()] })
   const result = await loadAirportWeather(undefined, fetcher)

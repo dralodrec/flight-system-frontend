@@ -2,6 +2,20 @@ import { expect, test } from '@playwright/test'
 import { finalAirports, finalFlights } from '../src/test/final-flight-fixtures'
 import { weatherFixtures } from '../src/test/weather-fixtures'
 
+for (const [zone, expected] of [['America/St_Johns', '2026-12-07 22:36:46'], ['Asia/Dubai', '2026-12-08 06:06:46']]) {
+  test.describe(zone, () => {
+    test.use({ timezoneId: zone })
+    test('uses visitor local time for last update', async ({ page }) => {
+      await page.clock.setFixedTime(new Date('2026-12-08T02:06:46Z'))
+      await page.route('**/api/airports', route => route.fulfill({ json: finalAirports }))
+      await page.route('**/api/flights', route => route.fulfill({ json: finalFlights }))
+      await page.route('https://api.open-meteo.com/**', route => route.fulfill({ json: weatherFixtures }))
+      await page.goto('/preview/home')
+      for (const name of ['Flight updates', '24h weather']) await expect(page.getByRole('region', { name })).toContainText(`Updated ${expected} (${zone})`)
+    })
+  })
+}
+
 test('ticker polling propagates project changes and marks failed forecast refresh stale', async ({ page }, testInfo) => {
   await page.clock.install()
   let delayed = false, weatherUnavailable = false

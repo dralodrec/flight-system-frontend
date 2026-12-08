@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { formatLocalFetchTime } from './live-feeds'
 
 export default function LiveTicker({ weather = false, load, interval }) {
   const [paused, setPaused] = useState(false)
@@ -30,7 +31,7 @@ export default function LiveTicker({ weather = false, load, interval }) {
     return () => { disposed = true; clearTimeout(timer); controller?.abort(); document.removeEventListener('visibilitychange', resume) }
   }, [load, interval])
   const label = weather ? '24h weather' : 'Flight updates'
-  const updated = feed.updatedAt ? `${feed.updatedAt.slice(0, 19).replace('T', ' ')} UTC` : ''
+  const updated = feed.updatedAt ? formatLocalFetchTime(feed.updatedAt) : ''
   const text = feed.items.length ? feed.items.join('   •   ') : feed.status === 'error' ? `${weather ? 'Weather' : 'Flight updates'} unavailable. Retrying automatically.` : `Loading ${weather ? '24-hour forecasts' : 'project flight updates'}…`
   return <section className={`brand-ticker ${weather ? 'weather' : 'aviation'}`} aria-label={label}>
     <div className="ticker-source"><strong>{label}</strong><small>{feed.status === 'stale' ? 'STALE · ' : ''}{updated ? `Updated ${updated}` : feed.status === 'error' ? 'Unavailable' : 'Connecting…'}</small></div>
