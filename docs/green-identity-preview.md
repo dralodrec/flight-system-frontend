@@ -14,6 +14,7 @@ Open `http://127.0.0.1:5173/preview/home`. These command-scoped public URLs do n
 
 ## Included
 
+- Header and hero background share `#F5F7F6` (RGB 245, 247, 246); the transparent logo blends into this background.
 - Forest green / white responsive Home, arrivals and departures, administrator shell, About us and documentation pages under `/preview`.
 - The supplied bird, globe and plane logo is retained as a source reference; a separate AI-edited PNG changes the Sky lettering to green. The original supplied file is untouched. The displayed `public/brand-preview/skylink-transparent.png` removes the background so the header shows through; the earlier green PNG is retained. Check the rendered result before final acceptance.
 - Airport choices and flight tables reuse the existing API client and board. Airport shortcuts select the actual returned ID. The YYZ/DXB/FRA network illustration is decorative and explicitly labelled; it does not invent API records.
