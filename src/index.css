@@ -4,6 +4,14 @@
   --muted: #526875; --accent: #08665b; --border: #dce5e8;
 }
 * { box-sizing: border-box; }
+/* Native CSS cursor: the tip is the click point; no tracking or animation. */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  html, body, #root, #root * { cursor: url('/cursor-airplane.svg?v=2') 6 6, auto; }
+  #root a, #root button, #root select, #root summary { cursor: url('/cursor-airplane.svg?v=2') 6 6, pointer; }
+  #root input, #root textarea, #root [contenteditable='true'] { cursor: text; }
+  #root :disabled, #root [aria-disabled='true'] { cursor: not-allowed; }
+  #root [aria-busy='true'] { cursor: progress; }
+}
 body { margin: 0; min-width: 320px; }
 a { color: var(--accent); }
 button, select { font: inherit; }
@@ -26,7 +34,6 @@ h1 { font-size: clamp(2rem, 5vw, 3rem); margin: .5rem 0; letter-spacing: -.04em;
 h2 { font-size: 1.125rem; margin: 0; }
 h3 { font-size: 1.125rem; }
 p { color: var(--muted); line-height: 1.6; }
-.network-label { color: var(--muted); font-size: .875rem; letter-spacing: .1em; white-space: nowrap; }
 .panel { background: white; border: 1px solid var(--border); border-radius: .5rem; padding: 1.5rem; margin-bottom: 1.5rem; }
 .airport-picker { display: flex; flex-direction: column; gap: .5rem; max-width: 36rem; }
 label { font-weight: 650; font-size: .875rem; }
@@ -68,3 +75,7 @@ button:disabled { opacity: .6; cursor: wait; }
   .flight-table td span { grid-column: 2; margin: 0; }
   .site-footer { padding: 1.5rem 1rem; }
 }
+
+.flight-information-heading { font-size: .9rem; gap: .9rem; margin-bottom: 1.8rem; }
+.flight-information-heading .eyebrow { font-size: .675rem; }
+.flight-information-heading h1 { font-size: clamp(1.8rem, 4.5vw, 2.7rem); margin: .45rem 0; }
