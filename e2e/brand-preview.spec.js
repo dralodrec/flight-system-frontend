@@ -43,7 +43,7 @@ test('green preview navigation, motion controls and responsive layout', async ({
   }
   await page.getByRole('region', { name: 'Available airports' }).getByRole('link').nth(1).click()
   await expect(page.getByRole('combobox', { name: 'Airport' })).toHaveValue(String(finalAirports[1].id))
-  await expect(page.getByText('UTC TIME', { exact: true })).toBeVisible()
+  await expect(page.getByText('UTC TIME', { exact: true })).toHaveCount(0)
   await page.getByRole('navigation', { name: 'Preview navigation' }).getByRole('link', { name: 'About us' }).click()
   await expect(page.getByRole('heading', { name: 'Feras Zen' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Darrell Declaro' })).toBeVisible()

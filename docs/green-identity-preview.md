@@ -14,6 +14,8 @@ Open `http://127.0.0.1:5173/preview/home`. These command-scoped public URLs do n
 
 ## Included
 
+- Flight information headings on both boards are approximately 10% smaller, including eyebrow, responsive title and description. The redundant top-level UTC TIME badge is removed; schedule columns and individual times retain explicit UTC labels.
+
 - Compact sticky header: logo scales from 160×132 to 128×106px on desktop and 104×86px on small screens. The opaque #F5F7F6 header stays at the top while page content scrolls underneath. A ResizeObserver updates the anchor/keyboard scroll offset to match its actual wrapped height. Duplicate Home buttons in page content and the not-found page are removed; Home remains in the header.
 
 - Desktop mouse cursor uses a 32px green airplane (`#064E3B`) with a white outline and a 45-degree upper-left tilt (10:30 direction) and a tip hotspot at 6,6. A native CSS cursor is used throughout the site on this branch, without tracking scripts. Text fields, disabled/busy controls and forced-color mode preserve their standard cursor behavior. Touch interfaces are unaffected; unsupported custom cursors fall back to the browser default.

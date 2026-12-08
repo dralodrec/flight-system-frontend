@@ -28,6 +28,11 @@ it('keeps the Home navigation link in the header without a duplicate subpage but
   expect(screen.queryByRole('link', { name: '← Home' })).not.toBeInTheDocument()
   expect(screen.queryByRole('link', { name: 'Return Home' })).not.toBeInTheDocument()
 })
+it('removes the redundant UTC TIME label from the flight information heading', () => {
+  setup('/preview/departures')
+  expect(screen.getByRole('heading', { name: 'Departures', exact: true })).toBeInTheDocument()
+  expect(screen.queryByText('UTC TIME', { exact: true })).not.toBeInTheDocument()
+})
 it('retains the original arrivals route', async () => {
   setup('/')
   expect(await screen.findByText('No airports available.')).toBeInTheDocument()
