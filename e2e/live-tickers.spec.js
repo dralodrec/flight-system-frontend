@@ -1,0 +1,42 @@
+import { expect, test } from '@playwright/test'
+import { finalAirports, finalFlights } from '../src/test/final-flight-fixtures'
+import { weatherFixtures } from '../src/test/weather-fixtures'
+
+test('ticker polling propagates project changes and marks failed forecast refresh stale', async ({ page }, testInfo) => {
+  await page.clock.install()
+  let delayed = false, weatherUnavailable = false
+  const methods = [], errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.route('**/api/airports', route => route.fulfill({ json: finalAirports }))
+  await page.route('**/api/flights', route => {
+    methods.push(route.request().method())
+    return route.fulfill({ json: finalFlights.map(row => ({ ...row, status: delayed ? 'DELAYED' : row.status })) })
+  })
+  await page.route('https://api.open-meteo.com/**', route => weatherUnavailable ? route.fulfill({ status: 503 }) : route.fulfill({ json: weatherFixtures }))
+  await page.goto('/preview/home')
+  const flights = page.getByRole('region', { name: 'Flight updates' })
+  const weather = page.getByRole('region', { name: '24h weather' })
+  await expect(flights).toContainText('DEMO101')
+  await expect(flights).toContainText('Project API · demo records')
+  await expect(weather).toContainText('YYZ · 7–7°C')
+  await expect(weather).toContainText('FRA · 7–7°C')
+  await expect(weather).toContainText('Updated')
+  delayed = true
+  await page.clock.fastForward(60001)
+  await expect(flights.locator('p')).toContainText('YYZ → DXB · DELAYED')
+  weatherUnavailable = true
+  await page.clock.fastForward(1800001)
+  await expect(weather).toContainText('STALE')
+  await expect(weather).toContainText('YYZ · 7–7°C')
+  await page.getByRole('button', { name: 'Pause 24h weather' }).click()
+  await expect(page.getByRole('button', { name: 'Resume 24h weather' })).toHaveAttribute('aria-pressed', 'true')
+  for (const width of [1440, 320]) {
+    await page.setViewportSize({ width, height: 900 })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    const path = testInfo.outputPath(`live-tickers-${width}.png`)
+    await page.screenshot({ path, fullPage: true })
+    await testInfo.attach(`live-tickers-${width}`, { path, contentType: 'image/png' })
+  }
+  expect(methods.every(method => method === 'GET')).toBe(true)
+  expect(errors).toEqual([])
+})
