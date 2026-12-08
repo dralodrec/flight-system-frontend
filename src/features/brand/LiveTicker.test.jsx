@@ -9,7 +9,7 @@ it('refreshes records, retains the last successful result as stale on failure an
   const view = render(<LiveTicker load={load} interval={60000} />)
   await act(async () => {})
   expect(screen.getByText(/AC101 · DELAYED/)).toBeInTheDocument()
-  expect(screen.getByText(/Project API · demo records/)).toBeInTheDocument()
+  expect(screen.queryByText(/Project API · demo records/)).not.toBeInTheDocument()
   await act(async () => { await vi.advanceTimersByTimeAsync(60000) })
   expect(load).toHaveBeenCalledTimes(2)
   expect(screen.getByText(/STALE/)).toBeInTheDocument()
@@ -22,7 +22,7 @@ it('refreshes records, retains the last successful result as stale on failure an
 it('reports unavailable data without claiming a live result', async () => {
   render(<LiveTicker weather load={vi.fn().mockRejectedValue(new Error('Offline'))} interval={1800000} />)
   expect(await screen.findByText(/Weather unavailable/)).toBeInTheDocument()
-  expect(screen.getByRole('link', { name: /Open-Meteo/ })).toHaveAttribute('href', 'https://open-meteo.com/')
+  expect(screen.queryByRole('link', { name: /Open-Meteo/ })).not.toBeInTheDocument()
 })
 it('pauses requests in a hidden tab and refreshes when visible', async () => {
   vi.useFakeTimers()

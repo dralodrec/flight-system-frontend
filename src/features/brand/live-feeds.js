@@ -36,5 +36,5 @@ export function summarizeFlights(rows) {
     if (!row || !['flightNumber', 'originAirportCode', 'destinationAirportCode', 'status', 'scheduledDeparture'].every(key => typeof row[key] === 'string') || !Number.isFinite(Date.parse(row.scheduledDeparture))) throw new Error('Invalid flight record')
     return `${row.flightNumber} · ${row.originAirportCode} → ${row.destinationAirportCode} · ${row.status} · Departure ${new Date(row.scheduledDeparture).toISOString().slice(0, 16).replace('T', ' ')} UTC`
   })
-  return [...entries, `Showing ${entries.length} of ${rows.length} project records · Not a worldwide operational flight feed`]
+  return [...entries, `Showing ${entries.length} of ${rows.length} project demo records · Not a worldwide operational flight feed`]
 }
