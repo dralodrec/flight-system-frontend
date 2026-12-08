@@ -13,9 +13,11 @@ The inline source subtitles are removed at Feras's request. Weather attribution 
 
 Weather uses one batched request for three fixed airport locations. It sends no API key, administrator JWT, credentials or location permission. Coordinates are approximate airport vicinity locations, not navigational data. Provider responses must contain three locations, 24 consecutive hourly timestamps, finite values and expected units; malformed responses are rejected.
 
-Provider request parameters: `hourly=temperature_2m,precipitation_probability,wind_speed_10m`, `forecast_hours=24`, `timezone=GMT`, `timeformat=unixtime`, Celsius and km/h. Forecast periods start at the provider's current-hour boundary. Displayed precipitation is the highest hourly probability, not a cumulative 24-hour probability. Source attribution links to Open-Meteo in the footer.
+Provider request parameters: `hourly=temperature_2m,precipitation_probability,wind_speed_10m,weather_code`, `forecast_hours=24`, `timezone=GMT`, `timeformat=unixtime`, Celsius and km/h. Forecast periods start at the provider's current-hour boundary. Displayed precipitation is the highest hourly probability, not a cumulative 24-hour probability. Source attribution links to Open-Meteo in the footer.
 
 Open-Meteo's free endpoint is for non-commercial use, is rate limited and has no uptime guarantee. Per-browser polling is suitable for this academic preview; shared server caching and an appropriate licence are required when scaling or commercializing. Do not assume a per-tab refresh interval enforces a global provider quota.
+
+Weather condition symbols (clear, cloud, fog, rain, snow and thunderstorm) are mapped from the actual hourly WMO weather codes. The set shown describes conditions forecast within the 24-hour period, not a claim of current observations. Rain-chance and wind metrics have small illustrative icons alongside their labels. Flight icons follow the actual record status: scheduled, boarding, delay, departure, arrival or cancellation. All decorative glyphs are hidden from screen readers; descriptive text remains. Native glyph appearance may differ across operating systems.
 
 ## Verification and handoff
 

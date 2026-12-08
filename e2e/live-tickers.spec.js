@@ -42,6 +42,8 @@ test('ticker polling propagates project changes and marks failed forecast refres
   await expect(weather).toContainText('YYZ · 7–7°C')
   await expect(weather).toContainText('FRA · 7–7°C')
   await expect(weather).toContainText('Updated')
+  await expect(weather.locator('.ticker-icon').first()).toHaveAttribute('aria-hidden', 'true')
+  await expect(flights.locator('.ticker-icon').first()).toBeVisible()
   delayed = true
   await page.clock.fastForward(60001)
   await expect(flights.locator('p')).toContainText('YYZ → DXB · DELAYED')
